@@ -1,26 +1,36 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portada · Big Brother Zouk Barcelona</title>
-<link rel="stylesheet" href="estilos.css">
-</head>
-<body>
-<header><div class="wrap">
-<img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona">
-<nav aria-label="Principal"><a href="index.html" aria-current="page">Portada</a>
-<a href="eventos.html">Eventos</a>
-<a href="inscribete.html">Inscríbete</a>
-</nav>
+<link rel="stylesheet" href="estilos.css?v=3">
+<script defer src="config.js?v=3"></script><script defer src="web.js?v=3"></script>
+</head><body>
+<header><div class="wrap"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona">
+<nav><a href="index.html" aria-current="page"><span data-en="Home">Portada</span></a><a href="eventos.html"><span data-en="Events">Eventos</span></a><a href="inscribete.html"><span data-en="Register">Inscríbete</span></a></nav>
+<div class="languages"><button type="button" lang="es" aria-label="Español">ES</button><button type="button" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main class="wrap">
 <section><small>Big Brother Zouk Barcelona</small>
-<h1>Conócenos</h1>
+<h1><span data-en="About us">Conócenos</span></h1>
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-<a class="button" href="eventos.html">Ver eventos <span>→</span></a></section>
-<figure><img class="photo" src="equipo.webp" alt="Moisés y Alicia, organizadores de Big Brother Zouk Barcelona"></figure>
+<a class="button" href="eventos.html"><span data-en="View events">Ver eventos</span> <span>→</span></a></section>
+<figure><img class="photo" src="equipo.webp" alt="Moisés & Alicia · Big Brother Zouk Barcelona"></figure>
 </main>
-<footer class="wrap"><span>© Big Brother Zouk Barcelona</span><a href="https://www.instagram.com/bigbrotherzouk/">@bigbrotherzouk ↗</a></footer>
+<div class="wide reviews">
+<small>Big Brother Zouk</small>
+<h2><span data-en="Reviews">Reseñas</span></h2>
+<div id="list" aria-live="polite"></div>
+<form id="review">
+<h3><span data-en="How was your experience?">¿Cómo fue tu experiencia?</span></h3>
+<label><span data-en="Name or nickname">Nombre o alias</span><input name="author" required maxlength="50" autocomplete="nickname"></label>
+<label><span data-en="Your review">Tu reseña</span><textarea name="message" rows="4" required maxlength="1000"></textarea></label>
+<p><span data-en="By submitting, you agree that we may publish your name or nickname and review after moderation. Please leave out private details.">Al enviar tu reseña, autorizas que publiquemos tu nombre o alias y tu texto tras revisarlos. Evita incluir datos privados.</span></p>
+<button disabled class="button" type="submit"></button>
+<p id="status" role="status"></p>
+<a id="email" hidden href="mailto:bigbrotherzouk@gmail.com">bigbrotherzouk@gmail.com</a>
+</form></div>
+<footer class="wrap"><span>© Big Brother Zouk Barcelona</span>
+<a href="https://www.instagram.com/bigbrotherzouk/" aria-label="Instagram @bigbrotherzouk" target="_blank" rel="noopener">
+<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a></footer>
 </body></html>
