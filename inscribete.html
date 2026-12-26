@@ -2,19 +2,24 @@
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inscríbete · Big Brother Zouk Barcelona</title>
-<link rel="stylesheet" href="estilos.css?v=3">
-<script defer src="config.js?v=3"></script><script defer src="web.js?v=3"></script>
+<link rel="stylesheet" href="estilos.css?v=4">
+<script defer src="config.js?v=4"></script><script defer src="web.js?v=4"></script>
 </head><body>
-<header><div class="wrap"><a href="index.html"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona"></a>
-<nav><a href="index.html"><span data-en="Home">Portada</span></a><a href="eventos.html"><span data-en="Events">Eventos</span></a><a href="inscribete.html" aria-current="page"><span data-en="Register">Inscríbete</span></a></nav>
+<header><div class="wrap"><a target="_blank" rel="noopener" href="index.html"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona"></a>
+<nav><a target="_blank" rel="noopener" href="index.html"><span data-en="Home">Portada</span></a><a target="_blank" rel="noopener" href="eventos.html"><span data-en="Events">Eventos</span></a><a target="_blank" rel="noopener" href="inscribete.html" aria-current="page"><span data-en="Register">Inscríbete</span></a></nav>
 <div class="languages"><button type="button" lang="es" aria-label="Español">ES</button><button type="button" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main class="page"><div class="wide"><h1><span data-en="Register">Inscríbete</span></h1>
-<div id="forms"><h2><span data-en="Attendee">Asistente</span></h2>
-<a class="external" target="_blank" rel="noopener" href="https://forms.gle/fNpWNwvQUoBDLQ5T8"><span data-en="Open in Google Forms">Abrir en Google Forms</span> ↗</a>
-<iframe title="Registration · Inscripción" src="https://docs.google.com/forms/d/e/1FAIpQLSfHxlIzrOTFhW9cpUgwJPLmBDdWo5Ge6fNvpE2bcqUSx24ymQ/viewform?embedded=true"></iframe></div></div></main>
+<div id="forms"><div class="switch">
+<button aria-controls="attend" aria-pressed="true"><span data-en="Attendee">Asistente</span></button>
+<button aria-controls="help" aria-pressed="false"><span data-en="Volunteer">Voluntariado</span></button></div>
+<div id="attend"><a class="external" target="_blank" rel="noopener" href="https://forms.gle/fNpWNwvQUoBDLQ5T8"><span data-en="Open in Google Forms">Abrir en Google Forms</span> ↗</a>
+<iframe title="Registration · Inscripción" src="https://docs.google.com/forms/d/e/1FAIpQLSfHxlIzrOTFhW9cpUgwJPLmBDdWo5Ge6fNvpE2bcqUSx24ymQ/viewform?embedded=true"></iframe></div>
+<div hidden id="help"><a class="external" target="_blank" rel="noopener" href="https://forms.gle/MuFmYDjjhn7UQCRZ7"><span data-en="Open in Google Forms">Abrir en Google Forms</span> ↗</a>
+<iframe title="Voluntariado · Volunteer" src="https://docs.google.com/forms/d/e/1FAIpQLSdXGMXyxvM3YkUyyMJFcV9Avj8mm6A7gsU_D4cKq-7OMe7utg/viewform?embedded=true"></iframe></div></div></div></main>
 
 <footer class="wrap"><span>© Big Brother Zouk Barcelona</span>
-<a href="https://www.instagram.com/bigbrotherzouk/" aria-label="Instagram @bigbrotherzouk" target="_blank" rel="noopener">
-<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a></footer>
+<div class="social"><h2><span data-en="Follow us">Síguenos</span></h2><a href="https://www.instagram.com/bigbrotherzouk/" aria-label="Instagram @bigbrotherzouk" target="_blank" rel="noopener">
+<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/@bigbrotherzouk" aria-label="YouTube @bigbrotherzouk"><svg width="34" height="28" viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 1C3 1 2 2 1 5Q0 12 1 19C2 22 3 23 16 23S30 22 31 19Q32 12 31 5C30 2 29 1 16 1ZM13 7V17L22 12Z"/></svg></a></div></footer>
 </body></html>

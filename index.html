@@ -2,11 +2,11 @@
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portada · Big Brother Zouk Barcelona</title>
-<link rel="stylesheet" href="estilos.css?v=3">
-<script defer src="config.js?v=3"></script><script defer src="web.js?v=3"></script>
+<link rel="stylesheet" href="estilos.css?v=4">
+<script defer src="config.js?v=4"></script><script defer src="web.js?v=4"></script>
 </head><body>
 <header><div class="wrap"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona">
-<nav><a href="index.html" aria-current="page"><span data-en="Home">Portada</span></a><a href="eventos.html"><span data-en="Events">Eventos</span></a><a href="inscribete.html"><span data-en="Register">Inscríbete</span></a></nav>
+<nav><a target="_blank" rel="noopener" href="index.html" aria-current="page"><span data-en="Home">Portada</span></a><a target="_blank" rel="noopener" href="eventos.html"><span data-en="Events">Eventos</span></a><a target="_blank" rel="noopener" href="inscribete.html"><span data-en="Register">Inscríbete</span></a></nav>
 <div class="languages"><button type="button" lang="es" aria-label="Español">ES</button><button type="button" lang="en" aria-label="English">EN</button></div>
 </div></header>
 <main class="wrap">
@@ -14,13 +14,16 @@
 <h1><span data-en="About us">Conócenos</span></h1>
 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
-<a class="button" href="eventos.html"><span data-en="View events">Ver eventos</span> <span>→</span></a></section>
+<a target="_blank" rel="noopener" class="button" href="eventos.html"><span data-en="View events">Ver eventos</span> <span>→</span></a></section>
 <figure><img class="photo" src="equipo.webp" alt="Moisés & Alicia · Big Brother Zouk Barcelona"></figure>
 </main>
 <div class="wide reviews">
 <small>Big Brother Zouk</small>
 <h2><span data-en="Reviews">Reseñas</span></h2>
-<div id="list" aria-live="polite"></div>
+<div id="samples"><blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="I came on my own and by the end of dinner I had people to go dancing with. Saying goodbye on Sunday was so hard.">Vine sola y en la primera cena ya tenía con quién ir a bailar. El domingo nos costó muchísimo despedirnos.</span></p><strong>Alba</strong></blockquote>
+<blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="My favourite moment was leaving the dance floor at dawn and sitting on the sand to watch the sunrise.">Mi momento favorito fue salir de la pista al amanecer y sentarnos en la arena a ver salir el sol.</span></p><strong>Leo</strong></blockquote>
+<blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="It was my first zouk festival. I loved practising in the afternoon with people I met in the workshops.">Era mi primer festival de zouk. Me encantó poder practicar por la tarde con la gente que conocí en los talleres.</span></p><strong>Mia</strong></blockquote>
+</div><div id="list" aria-live="polite"></div>
 <form id="review">
 <h3><span data-en="How was your experience?">¿Cómo fue tu experiencia?</span></h3>
 <label><span data-en="Name or nickname">Nombre o alias</span><input name="author" required maxlength="50" autocomplete="nickname"></label>
@@ -28,9 +31,10 @@
 <p><span data-en="By submitting, you agree that we may publish your name or nickname and review after moderation. Please leave out private details.">Al enviar tu reseña, autorizas que publiquemos tu nombre o alias y tu texto tras revisarlos. Evita incluir datos privados.</span></p>
 <button disabled class="button" type="submit"></button>
 <p id="status" role="status"></p>
-<a id="email" hidden href="mailto:bigbrotherzouk@gmail.com">bigbrotherzouk@gmail.com</a>
+<a target="_blank" rel="noopener" id="email" hidden href="mailto:bigbrotherzouk@gmail.com">bigbrotherzouk@gmail.com</a>
 </form></div>
 <footer class="wrap"><span>© Big Brother Zouk Barcelona</span>
-<a href="https://www.instagram.com/bigbrotherzouk/" aria-label="Instagram @bigbrotherzouk" target="_blank" rel="noopener">
-<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a></footer>
+<div class="social"><h2><span data-en="Follow us">Síguenos</span></h2><a href="https://www.instagram.com/bigbrotherzouk/" aria-label="Instagram @bigbrotherzouk" target="_blank" rel="noopener">
+<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/@bigbrotherzouk" aria-label="YouTube @bigbrotherzouk"><svg width="34" height="28" viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 1C3 1 2 2 1 5Q0 12 1 19C2 22 3 23 16 23S30 22 31 19Q32 12 31 5C30 2 29 1 16 1ZM13 7V17L22 12Z"/></svg></a></div></footer>
 </body></html>

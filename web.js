@@ -3,17 +3,14 @@ const form = $('#review');
 let lang = navigator.language.startsWith('en') ? 'en' : 'es';
 try { lang = localStorage.getItem('bbz-language') || lang; } catch {}
 const tr = (es,en) => lang === 'en' ? en : es;
-if ($('#forms') && volunteerURL) {
-  const box = $('#forms');
-  const title = document.createElement('h2');
-  title.innerHTML = '<span data-en="Volunteer">Voluntariado</span>';
-  const link = box.querySelector('a').cloneNode(true);
-  link.href = volunteerURL;
-  const frame = document.createElement('iframe');
-  frame.title = 'Voluntariado · Volunteer';
-  frame.src = volunteerURL;
-  box.append(title,link,frame);
-}
+document.querySelectorAll('.switch button').forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll('.switch button').forEach(option => {
+      option.setAttribute('aria-pressed',String(option === button));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button;
+    });
+  };
+});
 function translate(code) {
   lang = code;
   document.documentElement.lang = lang;
@@ -46,6 +43,7 @@ if (form) {
       $('#list').append(quote);
     }
   }
+  if (!showSamples || reviewsURL || approved.length) $("#samples").remove();
   show(approved);
   if(reviewsURL) fetch(reviewsURL).then(r=>r.json()).then(show).catch(()=>{
     $('#list').append(tr('No se pudieron cargar las reseñas.','Could not load reviews.'));
@@ -64,7 +62,7 @@ if (form) {
     email.hidden = false;
     if(!reviewsURL) {
       statusLine.textContent = tr('Envía el borrador desde tu correo. Si no se abre, copia el texto y envíalo a','Send the draft in your email app. If it does not open, copy your review and email');
-      location.href = email.href;
+      email.click();
       return;
     }
     button.disabled = true;

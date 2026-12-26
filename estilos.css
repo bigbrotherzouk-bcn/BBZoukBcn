@@ -66,3 +66,27 @@ nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px}
 .languages{grid-column:2;grid-row:1}
 article{flex-direction:column;align-items:flex-start}
 }
+.social,.social a,.switch{display:flex;align-items:center;gap:12px}
+.social h2{font:600 17px Arial,sans-serif;margin:0 6px 0 0}
+.social a{justify-content:center;width:44px;height:44px}
+.switch{margin:30px 0 20px;flex-wrap:wrap}
+.switch button{border:1px solid var(--coral);border-radius:40px;padding:10px 24px;color:inherit;background:transparent;font-weight:bold}
+.switch [aria-pressed=true]{color:var(--sea);background:var(--coral)}
+#samples,#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+blockquote{margin:0;padding:24px;min-width:0}
+blockquote small{font-size:11px}
+blockquote strong{display:block}
+#list:not(:empty){margin-top:16px}
+.languages button{min-height:44px}
+img{max-width:100%}
+main.page{padding-top:36px}
+@media(max-width:480px){
+.switch{gap:6px}
+.switch button{font-size:15px;padding:10px 12px;flex:auto}
+nav a:last-child{padding:8px 10px}
+nav{font-size:14px}
+.languages{gap:0}
+form{padding:15px}
+#email{font-size:14px}
+footer.wrap{gap:12px}
+}
