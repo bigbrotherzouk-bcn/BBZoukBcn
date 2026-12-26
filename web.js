@@ -23,6 +23,11 @@ function translate(code) {
     b.setAttribute('aria-pressed',String(b.lang === lang));
     b.onclick = () => translate(b.lang);
   });
+  if (form && $('#prev')) {
+    $('#prev').ariaLabel = tr('Reseñas anteriores','Previous reviews');
+    $('#next').ariaLabel = tr('Reseñas siguientes','Next reviews');
+    $('#list').ariaLabel = tr('Reseñas','Reviews');
+  }
   document.title = $('nav [aria-current]').textContent + ' · Big Brother Zouk Barcelona';
   if(form) form.querySelector('button').textContent = reviewsURL ?
     tr('Enviar para revisión','Submit for review') : tr('Preparar correo','Draft email');
@@ -32,21 +37,65 @@ if (form) {
   const button = form.querySelector('button');
   const statusLine = $('#status');
   const email = $('#email');
+  const list = $('#list');
+  const controls = $('#controls');
+  let cards = [], per = 0;
+  const page = () => Math.round(list.scrollLeft / (list.clientWidth || 1));
+  function update() {
+    $('#position').textContent = (page()+1)+' / '+list.childElementCount;
+  }
+  function layout(force=false) {
+    const n = list.clientWidth >= 768 ? 3 : list.clientWidth >= 510 ? 2 : 1;
+    if (!force && n === per) return;
+    const start = force ? 0 : page()*per;
+    per = n;
+    list.replaceChildren();
+    for(let i=0; i<cards.length; i+=per) {
+      const group = document.createElement('div');
+      group.style.gridTemplateColumns = 'repeat('+per+', minmax(0,1fr))';
+      group.append(...cards.slice(i,i+per));
+      list.append(group);
+    }
+    controls.hidden = cards.length <= 3;
+    list.tabIndex = cards.length > per ? 0 : -1;
+    list.scrollLeft = Math.floor(start/per)*list.clientWidth;
+    update();
+  }
+  function move(delta) {
+    const count = list.childElementCount;
+    if (count < 2) return;
+    const target = (page()+delta+count)%count;
+    list.scrollTo({left:target*list.clientWidth, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  }
+  $('#prev').onclick = () => move(-1);
+  $('#next').onclick = () => move(1);
+  list.onscroll = update;
+  list.onkeydown = e => {
+    if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      move(e.key==='ArrowRight'?1:-1);
+    }
+  };
+  new ResizeObserver(()=>layout()).observe(list);
   function show(items) {
-    for(const item of items) {
+    cards = items.slice(0,9).map(item => {
       const quote = document.createElement('blockquote');
       const name = document.createElement('strong');
       const text = document.createElement('p');
       name.textContent = item.author;
       text.textContent = item.message;
       quote.append(name,text);
-      $('#list').append(quote);
-    }
+      return quote;
+    });
+    layout(true);
   }
-  if (!showSamples || reviewsURL || approved.length) $("#samples").remove();
-  show(approved);
-  if(reviewsURL) fetch(reviewsURL).then(r=>r.json()).then(show).catch(()=>{
-    $('#list').append(tr('No se pudieron cargar las reseñas.','Could not load reviews.'));
+  if(showSamples && !reviewsURL && !approved.length) {
+    cards = Array.from($('#samples').content.children);
+    layout(true);
+    translate(lang);
+  } else show(approved);
+  if(reviewsURL) fetch(reviewsURL).then(r=>r.json()).then(items=>show([...items,...approved])).catch(()=>{
+    $('#notice').textContent = tr('No se pudieron cargar las reseñas.','Could not load reviews.');
   });
   button.disabled = false;
   form.onsubmit = async e => {

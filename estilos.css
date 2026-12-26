@@ -72,7 +72,6 @@ article{flex-direction:column;align-items:flex-start}
 .switch{margin:30px 0 20px;flex-wrap:wrap}
 .switch button{border:1px solid var(--coral);border-radius:40px;padding:10px 24px;color:inherit;background:transparent;font-weight:bold}
 .switch [aria-pressed=true]{color:var(--sea);background:var(--coral)}
-#samples,#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 blockquote{margin:0;padding:24px;min-width:0}
 blockquote small{font-size:11px}
 blockquote strong{display:block}
@@ -90,3 +89,18 @@ form{padding:15px}
 #email{font-size:14px}
 footer.wrap{gap:12px}
 }
+#list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--coral) #002f3b;scrollbar-width:thin}
+#list>div{flex:0 0 100%;min-width:0;display:grid;gap:16px;scroll-snap-align:start}
+#controls:not([hidden]){display:flex;align-items:center;justify-content:flex-end;gap:16px}
+#controls button{border-radius:50%;background:var(--coral);color:#002e38;width:44px;height:44px;font-size:24px;line-height:1}
+#controls button:hover{background:var(--sand)}
+#controls output{font-variant-numeric:tabular-nums}
+@media(min-width:600px){#controls:not([hidden]){margin-top:-66px;margin-bottom:24px}}
+.social{flex-wrap:wrap;justify-content:center;gap:7px}
+.archive{border-top:1px solid #ffffff50;padding:35px 0}
+.archive h2{color:var(--coral);font-size:clamp(30px,4vw,48px);margin-bottom:24px}
+.albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px}
+.album{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;background:#002f3b99;border:1px solid #ffffff38;border-radius:16px;line-height:1.4;font-weight:bold}
+.album small{padding-top:10px;font-size:11px;letter-spacing:.11em}
+.album b{color:var(--coral);font-size:23px}
+.album:hover,.album:focus-visible{border-color:var(--coral);background:#002f3b}
