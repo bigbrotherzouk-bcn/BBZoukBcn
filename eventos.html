@@ -3,39 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eventos · Encuentro</title>
+<title>Eventos · Big Brother Zouk Barcelona</title>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<header>
-<a class="marca" href="index.html">✳ Encuentro</a>
-<nav aria-label="Principal">
-<a href="index.html">Portada</a>
+<header><div class="wrap">
+<a href="index.html" aria-label="Volver a la portada"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona"></a>
+<nav aria-label="Principal"><a href="index.html">Portada</a>
 <a href="eventos.html" aria-current="page">Eventos</a>
 <a href="inscribete.html">Inscríbete</a>
 </nav>
-</header>
-<main>
-<section>
-<h1>Eventos</h1>
-<p id="aviso">Próximamente anunciaremos los siguientes eventos.</p>
-<div id="lista"></div>
+</div></header>
+<main class="wrap">
+<section><small>Próximos eventos</small>
+<h1>HER Edition</h1>
+<p><strong>23 – 27 de septiembre de 2027</strong><br>Camping Bon Repòs · Santa Susanna</p>
+<p>Cuatro noches junto al mar con zouk, fiestas y actividades. El pase incluye alojamiento y pensión completa.</p>
+<a class="button" href="inscribete.html">Inscríbete <span>→</span></a>
 <script>
-  // Añade una línea por evento con su nombre y su web.
-  const eventos = [
-    // { nombre: "Nombre del evento", url: "https://example.com/" },
-  ];
-  document.querySelector("#aviso").hidden = eventos.length > 0;
-  for (const evento of eventos) {
-    const enlace = document.createElement("a");
-    enlace.href = evento.url;
-    enlace.className = "button";
-    enlace.textContent = evento.nombre + " ↗";
-    document.querySelector("#lista").append(enlace);
+  // Pega aquí la web de este evento cuando esté disponible.
+  const webEvento = "";
+  if (webEvento) {
+    const link = document.querySelector(".button");
+    link.href = webEvento;
+    link.textContent = "Ver web del evento ↗";
   }
-</script>
-</section>
-<div class="arte" aria-hidden="true"></div>
+</script></section>
+<figure><img class="photo" src="her.webp" alt="Cartel de Big Brother Zouk Barcelona, HER Edition 2027"></figure>
 </main>
-</body>
-</html>
+<footer class="wrap"><span>© Big Brother Zouk Barcelona</span><a href="https://www.instagram.com/bigbrotherzouk/">@bigbrotherzouk ↗</a></footer>
+</body></html>
