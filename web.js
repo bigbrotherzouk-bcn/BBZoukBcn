@@ -1,3 +1,7 @@
+// Preserve the configuration from config.js; use safe defaults if no config exists yet.
+const reviewEndpoint = typeof reviewsURL === 'string' ? reviewsURL : '';
+const useReviewSamples = typeof showSamples === 'boolean' ? showSamples : true;
+const approvedReviews = typeof approved !== 'undefined' && Array.isArray(approved) ? approved : [];
 const $ = s => document.querySelector(s);
 const form = $('#review');
 let lang = navigator.language.startsWith('en') ? 'en' : 'es';
@@ -29,7 +33,7 @@ function translate(code) {
     $('#list').ariaLabel = tr('Reseñas','Reviews');
   }
   document.title = $('nav [aria-current]').textContent + ' · Big Brother Zouk Barcelona';
-  if(form) form.querySelector('button').textContent = reviewsURL ?
+  if(form) form.querySelector('button').textContent = reviewEndpoint ?
     tr('Enviar para revisión','Submit for review') : tr('Preparar correo','Draft email');
 }
 translate(lang);
@@ -89,12 +93,12 @@ if (form) {
     });
     layout(true);
   }
-  if(showSamples && !reviewsURL && !approved.length) {
+  if(useReviewSamples && !reviewEndpoint && !approvedReviews.length) {
     cards = Array.from($('#samples').content.children);
     layout(true);
     translate(lang);
-  } else show(approved);
-  if(reviewsURL) fetch(reviewsURL).then(r=>r.json()).then(items=>show([...items,...approved])).catch(()=>{
+  } else show(approvedReviews);
+  if(reviewEndpoint) fetch(reviewEndpoint).then(r=>r.json()).then(items=>show([...items,...approvedReviews])).catch(()=>{
     $('#notice').textContent = tr('No se pudieron cargar las reseñas.','Could not load reviews.');
   });
   button.disabled = false;
@@ -109,7 +113,7 @@ if (form) {
     email.href = 'mailto:bigbrotherzouk@gmail.com?subject=BBZ%20Review&body='+
       encodeURIComponent(author+'\n\n'+message+'\n\n'+tr('Autorizo la publicación de mi reseña y alias.','I agree to publication of my review and display name.'));
     email.hidden = false;
-    if(!reviewsURL) {
+    if(!reviewEndpoint) {
       statusLine.textContent = tr('Envía el borrador desde tu correo. Si no se abre, copia el texto y envíalo a','Send the draft in your email app. If it does not open, copy your review and email');
       email.click();
       return;
@@ -117,7 +121,7 @@ if (form) {
     button.disabled = true;
     statusLine.textContent = tr('Enviando…','Sending…');
     try {
-      const result = await fetch(reviewsURL,{method:'POST',body:new URLSearchParams({author,message})});
+      const result = await fetch(reviewEndpoint,{method:'POST',body:new URLSearchParams({author,message})});
       if(!(await result.json()).ok) throw Error();
       email.hidden = true;
       form.reset();
