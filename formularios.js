@@ -5,10 +5,12 @@
   const original=kind==='asistente'?'https://forms.gle/fNpWNwvQUoBDLQ5T8':'https://forms.gle/MuFmYDjjhn7UQCRZ7';
   const endpoint=typeof BBZ_REGISTRATION_ENDPOINT==='string'?BBZ_REGISTRATION_ENDPOINT.trim():'';
   const production=location.origin==='https://bigbrotherzouk-bcn.github.io';
-  const enabled=production&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint);
+  const sitekey=typeof BBZ_TURNSTILE_SITEKEY==='string'?BBZ_TURNSTILE_SITEKEY.trim():'';
+  const enabled=production&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)&&/^[\w-]{15,100}$/.test(sitekey);
   let lang='es'; try{lang=localStorage.getItem('bbz-language')==='en'?'en':'es';}catch{}
-  let pending=null, timer=null, complete=false, busy=false, state='', lockedInputs=[];
-  let requestId=crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  let pending=null, timer=null, complete=false, busy=false, state='', lockedInputs=[], phase='', sequence=0, sentOnce=false, widgetId=null, turnstilePromise=null, receiver=null;
+  const randomId=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  const requestId=randomId(),receiptKey=randomId();
   const translations=[];
   const tr=(es,en)=>lang==='en'?en:es;
   function el(tag, attrs={}, ...children){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v===false||v==null)continue;if(k==='class')n.className=v;else if(v===true)n.setAttribute(k,'');else n.setAttribute(k,v);}for(const c of children.flat())n.append(c instanceof Node?c:document.createTextNode(String(c)));return n;}
@@ -59,23 +61,83 @@
     function changeAttended(){const yes=fields.get('attended').inputs.some(i=>i.checked&&i.value==='Yes / Sí');editions.hidden=!yes;for(const i of fields.get('editions').inputs)i.disabled=!yes;measure();}
     fields.get('attended').inputs.forEach(i=>i.addEventListener('change',changeAttended));changeAttended();
   }
-  form.append(t('p','Los datos se enviarán a los formularios de Google gestionados por Big Brother Zouk para tramitar tu inscripción o candidatura. Esta web no guarda tus respuestas localmente. Contacto: bigbrotherzouk@gmail.com.','Your data will be sent to the Google forms managed by Big Brother Zouk to process your registration or application. This website does not store your answers locally. Contact: bigbrotherzouk@gmail.com.',{class:'privacy-note'}));
+  form.append(t('p','Los datos se enviarán a los formularios de Google gestionados por Big Brother Zouk para tramitar tu inscripción o candidatura. Esta web no guarda tus respuestas localmente. Para prevenir envíos automatizados utilizamos Cloudflare Turnstile. Contacto: bigbrotherzouk@gmail.com.','Your data will be sent to the Google forms managed by Big Brother Zouk to process your registration or application. This website does not store your answers locally. We use Cloudflare Turnstile to prevent automated submissions. Contact: bigbrotherzouk@gmail.com.',{class:'privacy-note'}));
+  if(enabled){const privacy=el('p',{class:'privacy-note'},t('a','Privacidad de Cloudflare','Cloudflare privacy',{href:'https://www.cloudflare.com/privacypolicy/',target:'_blank',rel:'noopener noreferrer'}));form.append(privacy);}
   const bot=el('input',{name:'website',type:'text',tabindex:'-1',autocomplete:'off'});form.append(el('div',{class:'honeypot','aria-hidden':'true'},bot));
-  const actions=el('div',{class:'form-actions'}), submit=t('button',kind==='asistente'?'Enviar inscripción':'Enviar solicitud',kind==='asistente'?'Submit registration':'Submit application',{type:'submit'}), status=el('div',{class:'form-status',role:'status','aria-live':'polite'});submit.disabled=!enabled;actions.append(status,submit);form.append(actions);
-  const messages={sending:['Enviando…','Sending…'],success:kind==='asistente'?['¡Gracias! Tu inscripción se ha registrado. Recibirás un correo con las instrucciones de pago. La inscripción no confirma todavía tu plaza.','Thank you! Your registration has been recorded. You will receive payment instructions by email. Registration does not yet confirm your place.']:['¡Gracias! Hemos recibido tu solicitud. Leeremos tus respuestas y nos pondremos en contacto contigo.','Thank you! We have received your application. We will review your answers and contact you.'],timeout:['No hemos podido confirmar el envío. No cambies los datos: pulsa enviar otra vez para comprobar el mismo registro.','We could not confirm submission. Do not change your details: press submit again to check the same registration.'],invalid:['Comprueba las preguntas obligatorias.','Please check the required questions.'],closed:['Las inscripciones de este formulario están cerradas.','This form is closed for registrations.'],config:['La conexión aún no está activada. Contacta con BBZ.','The connection is not active yet. Contact BBZ.'],error:['No se ha podido confirmar el registro. Reintenta con los mismos datos o contacta con BBZ.','We could not confirm registration. Retry with the same details or contact BBZ.'],pending:['El registro está pendiente de comprobación. Contacta con BBZ antes de realizar otro envío.','Your registration is awaiting verification. Contact BBZ before submitting again.']};
-  function renderStatus(){if(!state||!status)return;status.textContent=tr(...messages[state]);status.dataset.state=state==='success'?'success':state==='sending'?'sending':'error';}
-  function setStatus(s){state=s;renderStatus();measure();}
+  const actions=el('div',{class:'form-actions'}), submit=t('button',kind==='asistente'?'Enviar inscripción':'Enviar solicitud',kind==='asistente'?'Submit registration':'Submit application',{type:'submit'}), status=el('div',{class:'form-status',role:'status','aria-live':'polite'});submit.disabled=!enabled;const captcha=el('div',{class:'turnstile-slot',id:'bbz-turnstile'});const security=el('div',{class:'form-security',hidden:!enabled},captcha);const receiptLink=t('a','Comprobar el estado del último envío','Check the status of the last submission',{class:'receipt-link',target:'_blank',rel:'noopener noreferrer',hidden:true});actions.append(security,status,submit,receiptLink);form.append(actions);
+  const messages={verifying:['Comprobando que el envío es legítimo…','Checking that the submission is legitimate…'],captcha:['No se ha podido completar la comprobación de seguridad. Pulsa enviar para volver a intentarlo.','The security check could not be completed. Press submit to try again.'],rate:['Hemos recibido demasiadas solicitudes. Espera unos minutos y vuelve a intentarlo con los mismos datos.','Too many requests. Wait a few minutes and retry with the same details.'],test_only:['El formulario está en modo de pruebas y solo acepta la dirección autorizada por BBZ.','This form is in test mode and only accepts the email authorized by BBZ.'],conflict:['No se puede confirmar este registro. Contacta con BBZ antes de realizar otro envío.','We cannot confirm this registration. Contact BBZ before submitting again.'],sending:['Enviando…','Sending…'],success:kind==='asistente'?['¡Gracias! Tu inscripción se ha registrado. Recibirás un correo con las instrucciones de pago. La inscripción no confirma todavía tu plaza.','Thank you! Your registration has been recorded. You will receive payment instructions by email. Registration does not yet confirm your place.']:['¡Gracias! Hemos recibido tu solicitud. Leeremos tus respuestas y nos pondremos en contacto contigo.','Thank you! We have received your application. We will review your answers and contact you.'],timeout:['No hemos podido confirmar el envío. No cambies los datos: pulsa enviar otra vez para comprobar el mismo registro.','We could not confirm submission. Do not change your details: press submit again to check the same registration.'],invalid:['Comprueba las preguntas obligatorias.','Please check the required questions.'],closed:['Las inscripciones de este formulario están cerradas.','This form is closed for registrations.'],config:['La conexión aún no está activada. Contacta con BBZ.','The connection is not active yet. Contact BBZ.'],error:['No se ha podido confirmar el registro. Reintenta con los mismos datos o contacta con BBZ.','We could not confirm registration. Retry with the same details or contact BBZ.'],pending:['El registro está pendiente de comprobación. Contacta con BBZ antes de realizar otro envío.','Your registration is awaiting verification. Contact BBZ before submitting again.']};
+  function renderStatus(){if(!state||!status)return;status.textContent=tr(...messages[state]);status.dataset.state=state==='success'?'success':['sending','verifying'].includes(state)?'sending':'error';}
+  function setStatus(s){state=s;renderStatus();receiptLink.hidden=!sentOnce||!['timeout','pending','error','rate','conflict'].includes(s);if(!receiptLink.hidden)receiptLink.href=receiptUrl('html');measure();}
+  function receiptUrl(format){const u=new URL(endpoint);u.searchParams.set('op','receipt');u.searchParams.set('id',requestId);u.searchParams.set('key',receiptKey);u.searchParams.set('format',format);return u.href;}
   function measure(){if(window.parent!==window&&location.origin!=='null'){requestAnimationFrame(()=>window.parent.postMessage({type:'bbz-form-height',height:Math.ceil(root.getBoundingClientRect().height+8)},location.origin));}}
   function active(x){return !x.box.closest('[hidden]')&&!x.inputs.every(i=>i.matches(':disabled'));}
   function collect(){const answers={};for(const [key,x] of fields){if(!active(x))continue;const f=x.f;let value;if(f.type==='radio'||f.type==='checkbox'){const a=x.inputs.filter(i=>i.checked).map(i=>i.value);if(x.other?.checked){const custom=x.otherInput.value.trim();if(!custom){x.otherInput.reportValidity();return null;}a.push(custom);}value=f.type==='radio'?a[0]||'':a;if(f.required&&(!value||Array.isArray(value)&&value.length===0)){x.inputs[0]?.focus();setStatus('invalid');return null;}}else{value=x.inputs[0].value.trim();if(key.endsWith('_phone')){value=value.replace(/[ +()\-]/g,'');if(value&&!/^\d{6,18}$/.test(value)){x.inputs[0].focus();setStatus('invalid');return null;}}if(f.required&&!value){x.inputs[0].focus();setStatus('invalid');return null;}}answers[key]=value;}return answers;}
   function lockInputs(){if(lockedInputs.length)return;lockedInputs=Array.from(form.querySelectorAll('input,textarea')).map(i=>[i,i.disabled]);for(const [i] of lockedInputs)i.disabled=true;}
   function unlockInputs(){for(const [i,old] of lockedInputs)i.disabled=old;lockedInputs=[];}
-  function handleResult(e){if(!pending||!/^https:\/\/([\w-]+\.)*script\.google(?:usercontent)?\.com$/.test(e.origin)&&!/^https:\/\/[\w-]+-script\.googleusercontent\.com$/.test(e.origin))return;const d=e.data;if(d?.type!=='bbz-registration-result'||d.id!==pending.id)return;clearTimeout(timer);busy=false;if(d.status==='success'){complete=true;pending=null;setStatus('success');submit.disabled=true;submit.hidden=true;form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;i.disabled=true;});for(const child of form.children){if(child!==actions)child.hidden=true;}measure();status.scrollIntoView({block:'nearest'});}else{if(['invalid','closed','config'].includes(d.status)){pending=null;unlockInputs();}setStatus(['invalid','closed','config','pending'].includes(d.status)?d.status:'error');submit.disabled=d.status==='pending'||!enabled;status.scrollIntoView({block:'nearest'});}}
+  function fromReceiver(source){
+    if(!receiver||!source)return false;let w=source;
+    try{for(let i=0;i<12;i++){if(w===receiver.contentWindow)return true;const p=w.parent;if(p===w)return false;w=p;}}catch(e){return false;}return false;
+  }
+  function disposeCaptcha(){if(widgetId!==null&&window.turnstile){try{window.turnstile.remove(widgetId);}catch(e){}}widgetId=null;captcha.replaceChildren();measure();}
+  function failureBeforeTransport(){clearTimeout(timer);busy=false;phase='';disposeCaptcha();if(!sentOnce){pending=null;unlockInputs();}submit.disabled=!enabled;setStatus('captcha');}
+  function loadTurnstile(){
+    if(window.turnstile)return Promise.resolve(window.turnstile);
+    if(turnstilePromise)return turnstilePromise;
+    turnstilePromise=new Promise((resolve,reject)=>{
+      const s=el('script',{src:'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',async:true,defer:true});
+      const expiry=setTimeout(()=>{s.remove();reject(new Error('timeout'));},18000);
+      s.onload=()=>{clearTimeout(expiry);if(window.turnstile)resolve(window.turnstile);else{s.remove();reject(new Error('unavailable'));}};
+      s.onerror=()=>{clearTimeout(expiry);s.remove();reject(new Error('unavailable'));};document.head.append(s);
+    }).catch(e=>{turnstilePromise=null;throw e;});return turnstilePromise;
+  }
+  function handleResult(e){
+    if(!pending||!fromReceiver(e.source)||(!/^https:\/\/([\w-]+\.)*script\.google(?:usercontent)?\.com$/.test(e.origin)&&!/^https:\/\/[\w-]+-script\.googleusercontent\.com$/.test(e.origin)))return;
+    const d=e.data;if(d?.type!=='bbz-registration-result'||d.id!==pending.id||!['success','invalid','closed','config','pending','error','captcha','rate','conflict','test_only'].includes(d.status))return;
+    finishResult(d.status);
+  }
+  function finishResult(result){
+    const d={status:result};clearTimeout(timer);busy=false;phase='';disposeCaptcha();
+    if(d.status==='success'){
+      complete=true;pending=null;setStatus('success');submit.disabled=true;submit.hidden=true;form.querySelectorAll('input,textarea').forEach(i=>{i.value='';i.checked=false;i.disabled=true;});for(const child of form.children){if(child!==actions)child.hidden=true;}security.hidden=true;measure();status.scrollIntoView({block:'nearest'});
+    }else{
+      if(['invalid','closed','config','test_only'].includes(d.status)){pending=null;sentOnce=false;unlockInputs();}
+      setStatus(d.status);submit.disabled=['pending','conflict'].includes(d.status)||!enabled;status.scrollIntoView({block:'nearest'});
+    }
+  }
   window.addEventListener('message',e=>{if(e.source===window.parent&&e.origin===location.origin&&e.data?.type==='bbz-form-language'){setLang(e.data.lang);return;}handleResult(e);});
   window.addEventListener('storage',e=>{if(e.key==='bbz-language')setLang(e.newValue);});
-  form.addEventListener('submit',e=>{e.preventDefault();if(!enabled||busy||complete)return;let payload=pending;if(!payload){if(!form.reportValidity())return;const answers=collect();if(!answers)return;payload={kind,id:requestId,answers,website:bot.value};pending=payload;}lockInputs();busy=true;submit.disabled=true;setStatus('sending');
-    // A standard cross-origin form POST avoids CORS on Google Apps Script redirects.
-    let receiver=document.getElementById('bbz-receiver');if(receiver)receiver.remove();receiver=el('iframe',{name:'bbz-receiver',id:'bbz-receiver',title:'Registration confirmation',hidden:true});document.body.append(receiver);
-    const transport=el('form',{method:'POST',action:endpoint,target:'bbz-receiver',hidden:true},el('input',{name:'payload',type:'hidden',value:JSON.stringify(payload)}));document.body.append(transport);transport.submit();transport.remove();clearTimeout(timer);timer=setTimeout(()=>{if(!busy)return;busy=false;submit.disabled=false;setStatus('timeout');},45000);});
+  function sendTransport(token,seq){
+    if(!busy||phase!=='challenge'||seq!==sequence||!pending)return;
+    if(typeof token!=='string'||token.length<1||token.length>2048){failureBeforeTransport();return;}
+    clearTimeout(timer);phase='transport';setStatus('sending');sentOnce=true;
+    if(receiver)receiver.remove();receiver=el('iframe',{name:'bbz-receiver',id:'bbz-receiver',title:'Registration confirmation',hidden:true});document.body.append(receiver);
+    const transport=el('form',{method:'POST',action:endpoint,target:'bbz-receiver',hidden:true},el('input',{name:'payload',type:'hidden',value:JSON.stringify({...pending,token})}));document.body.append(transport);transport.submit();transport.remove();disposeCaptcha();
+    // Independent, read-only status check: no form fields are sent a second time.
+    setTimeout(()=>pollReceipt(seq,false),18000);
+    timer=setTimeout(()=>pollReceipt(seq,true),45000);
+  }
+  async function pollReceipt(seq,finalCheck){
+    if(!busy||phase!=='transport'||seq!==sequence)return;
+    try{
+      const ctl=new AbortController();const timeout=setTimeout(()=>ctl.abort(),7000);
+      let res;try{res=await fetch(receiptUrl('json'),{method:'GET',cache:'no-store',credentials:'omit',signal:ctl.signal,referrerPolicy:'no-referrer'});}finally{clearTimeout(timeout);}
+      if(!res.ok)throw Error('check unavailable');const d=await res.json();
+      if(!busy||phase!=='transport'||seq!==sequence)return;
+      if(d.type==='bbz-registration-result'&&d.id===requestId){if(d.status==='success'){finishResult('success');return;}if(finalCheck&&d.status==='pending'){finishResult('pending');return;}}
+    }catch(e){/* Browser may block a cross-origin response; the direct receipt link still works. */}
+    if(finalCheck&&busy&&phase==='transport'&&seq===sequence){busy=false;phase='';submit.disabled=false;setStatus('timeout');}
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(!enabled||busy||complete)return;let payload=pending;
+    if(!payload){if(!form.reportValidity())return;const answers=collect();if(!answers)return;payload={kind,id:requestId,receiptKey,answers,website:bot.value};pending=payload;}
+    lockInputs();busy=true;phase='challenge';const seq=++sequence;submit.disabled=true;setStatus('verifying');
+    try{
+      const api=await loadTurnstile();if(!busy||phase!=='challenge'||seq!==sequence)return;
+      disposeCaptcha();
+      widgetId=api.render(captcha,{sitekey,theme:'dark',size:'flexible',language:lang,action:'bbz_'+kind,cData:pending.id,execution:'execute',appearance:'interaction-only','response-field':false,retry:'never','refresh-expired':'manual','refresh-timeout':'manual',callback:token=>sendTransport(token,seq),'error-callback':()=>{if(busy&&phase==='challenge'&&seq===sequence)failureBeforeTransport();return true;},'expired-callback':()=>{if(busy&&phase==='challenge'&&seq===sequence)failureBeforeTransport();},'timeout-callback':()=>{if(busy&&phase==='challenge'&&seq===sequence)failureBeforeTransport();}});
+      timer=setTimeout(()=>{if(busy&&phase==='challenge'&&seq===sequence)failureBeforeTransport();},120000);
+      api.execute(widgetId);measure();
+    }catch(err){if(busy&&phase==='challenge'&&seq===sequence)failureBeforeTransport();}
+  });
   new ResizeObserver(measure).observe(root);window.addEventListener('load',measure);measure();
 })();

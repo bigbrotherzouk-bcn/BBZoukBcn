@@ -1,9 +1,12 @@
 /* Overrides the shared site CSS only on the registration page. */
+/* Explicit canvas colors on both sides of the iframe avoid the browser white fallback. */
+html.bbz-form-document { margin:0; color-scheme:dark; background:#062c38; }
+.register-page > .wide.surface { background:#062c38; }
 .register-page #forms .switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; width:100%; margin:0 0 24px; }
 .register-page #forms .switch button { width:100%; min-width:0; min-height:56px; padding:12px 8px; text-align:center; }
 .register-page #forms .switch button[aria-pressed=true] { box-shadow:0 5px 16px #001c29; }
-.register-page #forms iframe.bbz-form-frame { display:block; border:0; border-radius:0; width:100%; height:1200px; min-height:0; margin:0; background:transparent; color-scheme:dark; }
-.bbz-form-body { --text:#fff4ea; --accent:#ff9985; --dark:#002f3b; --border:rgba(255,244,234,.23); margin:0; padding:0; color:var(--text); background:transparent; font:16px/1.55 Arial,sans-serif; color-scheme:dark; }
+.register-page #forms iframe.bbz-form-frame { display:block; border:0; border-radius:0; width:100%; height:1200px; min-height:0; margin:0; background:#062c38; color-scheme:dark; }
+.bbz-form-body { --text:#fff4ea; --accent:#ff9985; --dark:#002f3b; --border:rgba(255,244,234,.23); margin:0; padding:0; color:var(--text); background:#062c38; font:16px/1.55 Arial,sans-serif; color-scheme:dark; }
 .bbz-form-body * { box-sizing:border-box; }
 .bbz-form-body [hidden] { display:none !important; }
 .bbz-form-shell { max-width:1000px; margin:0 auto; padding:2px 1px 5px; }
@@ -11,7 +14,7 @@
 .bbz-form-shell h3 { font:600 19px/1.2 Arial,sans-serif; margin:0 0 16px; }
 .bbz-form-shell p { margin:0 0 14px; }
 .form-intro { margin-bottom:22px; color:#f9eee2; }
-.form-block { margin:0 0 16px; padding:clamp(16px,3vw,26px); border:1px solid var(--border); border-radius:16px; background:rgba(0,26,38,.44); min-width:0; }
+.form-block { margin:0 0 16px; padding:clamp(16px,3vw,26px); border:1px solid var(--border); border-radius:16px; background:#0b3542; min-width:0; }
 .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
 .form-field { display:flex; flex-direction:column; gap:8px; min-width:0; margin-bottom:16px; }
 .form-field:last-child { margin-bottom:0; }
@@ -19,7 +22,7 @@
 .form-label,.form-field legend { font-weight:600; font-size:15px; line-height:1.35; overflow-wrap:anywhere; }
 .form-field legend { padding:0; margin-bottom:10px; }
 .form-field fieldset { border:0; margin:0; padding:0; min-width:0; }
-.form-field input:not([type=checkbox]):not([type=radio]),.form-field textarea { width:100%; min-height:44px; padding:11px 12px; border:1px solid var(--border); background:#fff4ea; color:#002f3b; border-radius:9px; font:inherit; }
+.form-field input:not([type=checkbox]):not([type=radio]),.form-field textarea { width:100%; min-height:44px; padding:11px 12px; border:1px solid #6b8790; background:#103e4b; color:#fff4ea; border-radius:9px; font:inherit; }
 .form-field textarea { resize:vertical; min-height:100px; }
 .form-field input:focus-visible,.form-field textarea:focus-visible,.form-actions button:focus-visible,.form-pick input:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
 .form-pick { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--border); border-radius:10px; padding:10px 12px; cursor:pointer; }
@@ -45,3 +48,11 @@
 .honeypot { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 @media (max-width:620px) { .form-grid,.pass-options { grid-template-columns:1fr; } }
 @media (max-width:390px) { .choice-grid { grid-template-columns:1fr; } .register-page #forms .switch { gap:8px; } .register-page #forms .switch button { font-size:14px; } }
+
+.form-security { margin:0 0 14px; min-width:0; }
+.form-security .turnstile-slot { min-width:0; max-width:100%; overflow:visible; margin:0 0 8px; }
+.form-security a { color:var(--accent); text-decoration:underline; }
+.form-status[data-state=warning] { border-color:#ff9985; }
+
+.receipt-link { display:block; margin-top:14px; color:var(--accent); text-align:center; text-decoration:underline; text-underline-offset:3px; }
+.receipt-link[hidden] { display:none !important; }
