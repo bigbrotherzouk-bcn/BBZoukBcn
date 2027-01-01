@@ -1,0 +1,5 @@
+/* The current price is the only amount displayed in the pass selector. */
+.pass-options .form-pick > span { min-width:0; overflow-wrap:anywhere; }
+.pass-options .current-pass-price { display:block; font-size:clamp(23px,3vw,30px); line-height:1.13; font-weight:700; color:var(--accent); margin:9px 0 3px; }
+.pass-options .current-pass-unit { color:#f5e1d7; margin:0 0 13px; font-size:12px; line-height:1.4; }
+.pass-options .current-pass-unit:empty { display:none; }

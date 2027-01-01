@@ -13,9 +13,37 @@
   const requestId=randomId(),receiptKey=randomId();
   const translations=[];
   const tr=(es,en)=>lang==='en'?en:es;
+  // Current public price only. Boundaries are inclusive local dates in Barcelona/Madrid.
+  const priceSchedule={
+    'INDIVIDUAL PASS':[295,310,335],
+    'COUPLE PASS':[560,580,600],
+    'EXCLUSIVE PASS':[670,700,750]
+  };
+  const priceNodes=new Map();
+  function priceTier(now=new Date()){
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+    const get=type=>Number(parts.find(p=>p.type===type)?.value);
+    const date=get('year')*10000+get('month')*100+get('day');
+    if(date>20270923||!Number.isFinite(date))return -1;
+    return date<=20270510?0:date<=20270810?1:2;
+  }
+  function priceText(amount){return lang==='en'?'€'+amount:amount+' €';}
+  function renderPrices(){
+    if(!priceNodes.size)return;
+    let tier=-1;try{tier=priceTier();}catch(e){/* Never display a wrong date-based price. */}
+    for(const [key,nodes] of priceNodes){
+      const amount=priceSchedule[key]?.[tier];
+      if(!Number.isFinite(amount)){
+        nodes.price.textContent=tr('Precio por confirmar','Price to be confirmed');nodes.detail.textContent='';
+      }else{
+        nodes.price.textContent=priceText(amount);
+        nodes.detail.textContent=key==='INDIVIDUAL PASS'?tr('por persona','per person'):tr('total · '+priceText(amount/2)+'/persona','total · '+priceText(amount/2)+'/person');
+      }
+    }
+  }
   function el(tag, attrs={}, ...children){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(v===false||v==null)continue;if(k==='class')n.className=v;else if(v===true)n.setAttribute(k,'');else n.setAttribute(k,v);}for(const c of children.flat())n.append(c instanceof Node?c:document.createTextNode(String(c)));return n;}
   function t(tag, es,en,attrs={}){const n=el(tag,attrs,tr(es,en));translations.push([n,es,en]);return n;}
-  function setLang(code){lang=code==='en'?'en':'es';document.documentElement.lang=lang;for(const [n,es,en] of translations)n.textContent=tr(es,en);renderStatus();measure();}
+  function setLang(code){lang=code==='en'?'en':'es';document.documentElement.lang=lang;for(const [n,es,en] of translations)n.textContent=tr(es,en);renderPrices();renderStatus();measure();}
   const form=el('form',{id:'bbz-registration',novalidate:false});
   root.append(t('h2',kind==='asistente'?'Inscripción de asistentes':'Solicitud de voluntariado',kind==='asistente'?'Attendee registration':'Volunteer application'));
   root.append(t('p',kind==='asistente'?'Big Brother Zouk 2027 · Camping Bon Repòs, Santa Susanna. Todos los pases incluyen 4 noches de alojamiento, pensión completa, talleres, fiestas y la experiencia Big Brother Zouk.':'¡Queremos conocerte! Cuéntanos un poco sobre ti y lo que te gustaría aportar al equipo BBZ.',kind==='asistente'?'Big Brother Zouk 2027 · Camping Bon Repòs, Santa Susanna. All passes include 4 nights of accommodation, full board, workshops, parties and the Big Brother Zouk experience.':'We would love to get to know you! Tell us about yourself and what you would like to bring to the BBZ team.',{class:'form-intro'}));
@@ -37,14 +65,14 @@
       'COUPLE PASS':['Para dos personas (1 Leader + 1 Follower). Bungalow compartido de cuatro personas, con dos plantas y un baño. Podéis elegir compañeros o dejar que BBZ los asigne. No es necesario conocerse ni compartir alojamiento con la pareja de inscripción.','For two people (1 Leader + 1 Follower). Shared four-person bungalow with two floors and one bathroom. Request roommates or let BBZ assign them. No need to know or share accommodation with your registration partner.'],
       'INDIVIDUAL PASS':['Para quien viene solo/a. Bungalow compartido de cuatro personas, con dos plantas y un baño. Puedes elegir compañeros o dejar que BBZ los asigne. Sujeto a disponibilidad y equilibrio de roles.','For solo attendees. Shared four-person bungalow with two floors and one bathroom. Request roommates or let BBZ assign them. Subject to availability and role balance.'],
       'EXCLUSIVE PASS':['Bungalow privado para dos personas, con cama doble y baño propio. Upgrade opcional: cama doble + altillo (50 € extra por bungalow), sujeto a disponibilidad.','Private two-person bungalow with a double bed and private bathroom. Optional upgrade: double bed + sleeping loft (€50 extra per bungalow), subject to availability.']};
-    for(const o of f.options){const input=el('input',{type:single?'radio':'checkbox',name:f.key,value:o.value});if(single&&f.required)input.required=true;if(f.key==='consent')input.required=true;const txt=el('span');if(f.key==='pass'){txt.append(t('strong',o.es,o.en),t('small',...descriptions[o.value]));const prices={'COUPLE PASS':['Lote 1: 560 € · Lote 2: 580 € · Lote 3: 600 € (por pareja)','Lot 1: €560 · Lot 2: €580 · Lot 3: €600 (per couple)'],'INDIVIDUAL PASS':['Lote 1: 295 € · Lote 2: 310 € · Lote 3: 335 €','Lot 1: €295 · Lot 2: €310 · Lot 3: €335'],'EXCLUSIVE PASS':['Lote 1: 670 € · Lote 2: 700 € · Lote 3: 750 € (por bungalow)','Lot 1: €670 · Lot 2: €700 · Lot 3: €750 (per bungalow)']};txt.append(t('small',...prices[o.value],{class:'price'}));}else if(f.key==='consent')txt.append(t('span',f.es,f.en));else txt.append(t('span',o.es,o.en));group.append(el('label',{class:'form-pick'},input,txt));inputs.push(input);}
+    for(const o of f.options){const input=el('input',{type:single?'radio':'checkbox',name:f.key,value:o.value});if(single&&f.required)input.required=true;if(f.key==='consent')input.required=true;const txt=el('span');if(f.key==='pass'){const price=el('span',{class:'current-pass-price'}),detail=el('small',{class:'current-pass-unit'});priceNodes.set(o.value,{price,detail});txt.append(t('strong',o.es,o.en),price,detail,t('small',...descriptions[o.value]));}else if(f.key==='consent')txt.append(t('span',f.es,f.en));else txt.append(t('span',o.es,o.en));group.append(el('label',{class:'form-pick'},input,txt));inputs.push(input);}
     let other=null,otherInput=null;if(f.other){other=el('input',{type:'checkbox',name:f.key+'-other-toggle'});otherInput=el('input',{type:'text',name:f.key+'-other',maxlength:250,class:'other-input',hidden:true,disabled:true,'aria-label':'Other dietary requirements'});group.append(el('label',{class:'form-pick'},other,t('span','Otra (especifica)','Other (specify)')));other.addEventListener('change',()=>{otherInput.hidden=!other.checked;otherInput.disabled=!other.checked;otherInput.required=other.checked;measure();});}
     if(f.key==='consent')legend.hidden=true;fs.append(group);if(otherInput)fs.append(otherInput);box.append(fs);fields.set(f.key,{f,box,inputs,other,otherInput});return box;}
   function field(k){const f=fieldByKey(k);return ['radio','checkbox'].includes(f.type)?optionField(f):textField(f);}
   const contact=block('Datos de contacto','Contact details'); contact.append(textField(emailField));form.append(contact);
   const groups={}; let editions=null;
   if(kind==='asistente'){
-    const passBlock=block('Tipo de pase','Pass type');passBlock.append(t('p','Fechas de los lotes: 1 — hasta el 10 de mayo de 2027; 2 — del 11 de mayo al 10 de agosto; 3 — del 11 de agosto al 23 de septiembre.','Price deadlines: Lot 1 — until 10 May 2027; Lot 2 — 11 May to 10 August; Lot 3 — 11 August to 23 September.',{class:'price-deadlines'}),field('pass'),t('p','Todas las solicitudes requieren aprobación de la organización, disponibilidad y equilibrio de roles. Si se acepta tu solicitud, recibirás por correo las instrucciones de pago. Enviar el formulario no garantiza la plaza.','All applications are subject to approval by the organisers, availability and role balance. If accepted, you will receive payment instructions by email. Submitting the form does not guarantee your spot.',{class:'form-intro'}));form.append(passBlock);
+    const passBlock=block('Tipo de pase','Pass type');passBlock.append(field('pass'),t('p','Todas las solicitudes requieren aprobación de la organización, disponibilidad y equilibrio de roles. Si se acepta tu solicitud, recibirás por correo las instrucciones de pago. Enviar el formulario no garantiza la plaza.','All applications are subject to approval by the organisers, availability and role balance. If accepted, you will receive payment instructions by email. Submitting the form does not guarantee your spot.',{class:'form-intro'}));form.append(passBlock);
     for(const k of ['individual','couple','exclusive']){const fs=el('fieldset',{class:'form-block',hidden:true,disabled:true});groups[k]=fs;fs.append(t('h3',k==='individual'?'Datos del asistente':k==='couple'?'Datos de la pareja':'Datos del pase exclusivo',k==='individual'?'Attendee details':k==='couple'?'Couple details':'Exclusive pass details'));
       if(k==='individual'){fs.append(field('individual_role'));const grid=el('div',{class:'form-grid'});for(const key of ['name','surname','dni','phone','social','country'])grid.append(field('individual_'+key));fs.append(grid);}
       else{for(const r of ['leader','follower']){fs.append(t('h3',r==='leader'?'Leader':'Follower',r==='leader'?'Leader':'Follower'));const grid=el('div',{class:'form-grid'});for(const key of ['name','surname','dni','phone','social','country'])grid.append(field(k+'_'+r+'_'+key));fs.append(grid);}}
@@ -139,5 +167,10 @@
       api.execute(widgetId);measure();
     }catch(err){if(busy&&phase==='challenge'&&seq===sequence)failureBeforeTransport();}
   });
+  if(kind==='asistente'){
+    renderPrices();
+    setInterval(()=>{if(!document.hidden){renderPrices();measure();}},60000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderPrices();measure();}});
+  }
   new ResizeObserver(measure).observe(root);window.addEventListener('load',measure);measure();
 })();
