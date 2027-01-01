@@ -1,0 +1,18 @@
+/* One common visual component for both the homepage and review carousels. */
+.flyer-stage .carousel-arrow, .review-display #controls .carousel-arrow {
+  display:grid; place-items:center; box-sizing:border-box;
+  width:44px; height:44px; padding:0;
+  border:1px solid rgba(255,244,234,.45); border-radius:50%;
+  background:rgba(0,36,47,.87); color:var(--sand); cursor:pointer;
+}
+.flyer-stage .carousel-arrow:hover, .review-display #controls .carousel-arrow:hover {
+  background:#003946; border-color:var(--coral); color:var(--coral);
+}
+.flyer-stage .carousel-arrow[hidden], .review-display #controls .carousel-arrow[hidden] { display:none !important; }
+.carousel-arrow .carousel-chevron {
+  display:block; width:11px; height:18px; flex:none;
+  background:currentColor;
+  /* Geometrically centred chevron, independent of font and line-height. */
+  clip-path:polygon(0 50%,75% 0,100% 14%,45% 50%,100% 86%,75% 100%);
+}
+.carousel-arrow--next .carousel-chevron { transform:scaleX(-1); }

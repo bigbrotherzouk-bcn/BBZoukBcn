@@ -5,7 +5,8 @@
 <meta name="theme-color" content="#003946">
 <link rel="stylesheet" href="estilos.css?v=20270101-nav1">
 <script defer src="config.js?v=4"></script><script defer src="web.js?v=20270101-reviews3"></script><script defer src="nav-menu.js?v=20270101-1"></script>
-<link rel="stylesheet" href="reviews-loader.css?v=20270101-2">
+<link rel="stylesheet" href="reviews-loader.css?v=20270101-3">
+<link rel="stylesheet" href="carousel-arrows.css?v=20270101-1">
 </head><body class="inner">
 <header><div class="nav-wrap"><a class="brand" href="index.html"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona" width="1772" height="754"></a>
 <nav aria-label="Main navigation"><a href="index.html"><span data-en="Home">Portada</span></a><a href="inscribete.html" class="nav-register"><span data-en="Register">Inscríbete</span></a><a href="eventos.html"><span data-en="Past events">Eventos anteriores</span></a><a href="resenas.html" aria-current="page"><span data-en="Reviews">Reseñas</span></a><a href="about.html"><span data-en="About us">Sobre nosotros</span></a></nav>
@@ -27,9 +28,9 @@
 <h1><span data-en="Reviews">Reseñas</span></h1>
 <div class="review-display" id="review-display" data-state="loading" aria-busy="true">
 <div id="controls" hidden>
-<button type="button" aria-controls="list" id="prev">←</button>
+<button type="button" aria-controls="list" id="prev" class="carousel-arrow carousel-arrow--prev" aria-label="Reseñas anteriores"><span class="carousel-chevron" aria-hidden="true"></span></button>
 <output id="position"></output>
-<button type="button" aria-controls="list" id="next">→</button></div>
+<button type="button" aria-controls="list" id="next" class="carousel-arrow carousel-arrow--next" aria-label="Siguientes reseñas"><span class="carousel-chevron" aria-hidden="true"></span></button></div>
 <template id="samples"><blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="I came on my own and by the end of dinner I had people to go dancing with. Saying goodbye on Sunday was so hard.">Vine sola y en la primera cena ya tenía con quién ir a bailar. El domingo nos costó muchísimo despedirnos.</span></p><strong>Alba</strong></blockquote>
 <blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="My favourite moment was leaving the dance floor at dawn and sitting on the sand to watch the sunrise.">Mi momento favorito fue salir de la pista al amanecer y sentarnos en la arena a ver salir el sol.</span></p><strong>Leo</strong></blockquote>
 <blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="It was my first zouk festival. I loved practising in the afternoon with people I met in the workshops.">Era mi primer festival de zouk. Me encantó poder practicar por la tarde con la gente que conocí en los talleres.</span></p><strong>Mia</strong></blockquote>

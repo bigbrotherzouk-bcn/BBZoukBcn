@@ -18,3 +18,16 @@
 .review-spinner { width:44px; height:44px; border-width:4px; }
 .review-display[data-state=loading] .review-loader:not([hidden]) { display:flex; opacity:1; visibility:visible; }
 .review-display[data-state=loading] #controls { visibility:hidden; pointer-events:none; }
+
+/* Review controls are an overlay; reserve room at each edge, not above the cards. */
+.review-display #controls:not([hidden]) { position:absolute; inset:0; z-index:1; display:block; margin:0; pointer-events:none; }
+.review-display #controls .carousel-arrow { position:absolute; top:calc(50% - 12px); transform:translateY(-50%); pointer-events:auto; }
+.review-display #prev { left:0; }
+.review-display #next { right:0; }
+.review-display #controls:not([hidden]) ~ #list { margin-inline:54px; margin-bottom:24px; }
+.review-display #position { position:absolute; bottom:0; left:50%; transform:translateX(-50%); font-size:12px; line-height:18px; color:var(--sand); }
+@media (max-width:700px) {
+  .review-display #prev { left:-14px; }
+  .review-display #next { right:-14px; }
+  .review-display #controls:not([hidden]) ~ #list { margin-inline:34px; }
+}
