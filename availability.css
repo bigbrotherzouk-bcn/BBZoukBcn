@@ -1,0 +1,20 @@
+/* Independent home section; existing navigation, background and footer untouched. */
+.availability { margin-top: clamp(20px,4vw,36px); }
+.availability h2 { margin: 0 0 22px; text-align:center; font-size:clamp(28px,4vw,45px); line-height:1.15; }
+.availability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.availability-card { background:#104650; border:1px solid rgba(255,244,234,.18); border-radius:16px; padding:clamp(16px,2.1vw,22px); min-width:0; --stock:#c1d1d1; }
+.availability-card[data-state=available] { --stock:#75dda6; }
+.availability-card[data-state=last] { --stock:#ffd177; }
+.availability-card[data-state=sold_out] { --stock:#ff9898; }
+.availability-card h3 { font:700 clamp(18px,2vw,22px)/1.2 Arial,sans-serif; margin:0 0 8px; color:var(--sand); }
+.availability-status { display:flex; align-items:center; gap:7px; color:var(--stock); font-size:14px; font-weight:700; margin-bottom:16px; }
+.availability-dot { width:9px; height:9px; flex:none; background:currentColor; border-radius:50%; }
+.availability-count { display:flex; align-items:baseline; gap:12px; justify-content:space-between; margin-bottom:12px; }
+.availability-label { font-size:14px; line-height:1.3; color:var(--sand); }
+.availability-number { font-size:clamp(34px,4vw,48px); line-height:1; font-weight:700; color:var(--stock); font-variant-numeric:tabular-nums; }
+.availability-track { height:6px; background:#285761; border-radius:99px; overflow:hidden; }
+.availability-fill { display:block; height:100%; width:0; background:var(--stock); border-radius:99px; transition:width .3s ease; }
+.availability-note { text-align:center; font-size:14px; margin:20px auto 0; }
+.availability-actions { text-align:center; }
+@media (max-width:760px) { .availability-grid { grid-template-columns:minmax(0,1fr); gap:12px; } .availability-card { padding:18px; } .availability-card h3 { font-size:20px; } .availability-status { margin-bottom:12px; } .availability-number { font-size:38px; } }
+@media (prefers-reduced-motion:reduce) { .availability-fill { transition:none; } }

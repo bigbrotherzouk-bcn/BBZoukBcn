@@ -574,6 +574,29 @@ const BBZ_FORM_SCHEMA = {
       "other": true
     },
     {
+      "key": "exclusive_upgrade",
+      "id": 1518307271,
+      "title": "Would you like to upgrade your Exclusive Pass?  ",
+      "section": "EXCLUSIVE",
+      "type": "radio",
+      "required": true,
+      "es": "¿Quieres mejorar tu Exclusive Pass?",
+      "en": "Would you like to upgrade your Exclusive Pass?",
+      "options": [
+        {
+          "value": "Double bed — Included in the price.",
+          "es": "Cama doble — Incluida en el precio.",
+          "en": "Double bed — Included in the price."
+        },
+        {
+          "value": "Double bed + sleeping loft — Extra 50€ per bungalow (25€ per person)",
+          "es": "Cama doble + altillo para dormir — 50 € extra por bungalow (25 € por persona)",
+          "en": "Double bed + sleeping loft — Extra €50 per bungalow (€25 per person)"
+        }
+      ],
+      "other": false
+    },
+    {
       "key": "exclusive_promo",
       "id": 1974093479,
       "title": "Promotion code / Código de promoción (MAYUS)",

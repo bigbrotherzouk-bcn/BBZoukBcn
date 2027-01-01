@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#003946">
 <link rel="stylesheet" href="estilos.css?v=20270101-nav1">
 <script defer src="config.js?v=4"></script><script defer src="web.js?v=20261231"></script><script defer src="nav-menu.js?v=20270101-1"></script>
+<link rel="stylesheet" href="availability.css?v=20270101-1">
+<script defer src="availability-config.js?v=20270101-1"></script><script defer src="availability.js?v=20270101-1"></script>
 </head><body class="home">
 <header><div class="nav-wrap"><div class="brand"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona" width="1772" height="754"></div>
 <nav aria-label="Main navigation"><a href="index.html" aria-current="page"><span data-en="Home">Portada</span></a><a href="inscribete.html" class="nav-register"><span data-en="Register">Inscríbete</span></a><a href="eventos.html"><span data-en="Past events">Eventos anteriores</span></a><a href="resenas.html"><span data-en="Reviews">Reseñas</span></a><a href="about.html"><span data-en="About us">Sobre nosotros</span></a></nav>
@@ -32,6 +34,31 @@
         <a class="button" href="inscribete.html"><span data-en="Register">Inscríbete</span> <span aria-hidden="true">→</span></a>
       </div>
       <img class="event-flyer" src="her.webp" width="1080" height="1350" alt="Big Brother Zouk · HER Edition 2027">
+    </section>
+    <section class="surface availability" id="bbz-availability" aria-labelledby="availability-title" aria-busy="false">
+      <h2 id="availability-title" data-en="Pass availability">Disponibilidad de pases</h2>
+      <div class="availability-grid">
+        <article class="availability-card" data-pass="individual" data-state="unknown">
+          <h3>Individual Pass</h3>
+          <div class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span class="availability-state">Por confirmar</span></div>
+          <div class="availability-count"><span class="availability-label" data-en="Spots remaining">Pases disponibles</span><strong class="availability-number">—</strong></div>
+          <div class="availability-track" aria-hidden="true"><span class="availability-fill"></span></div>
+        </article>
+        <article class="availability-card" data-pass="couple" data-state="unknown">
+          <h3>Couple Pass</h3>
+          <div class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span class="availability-state">Por confirmar</span></div>
+          <div class="availability-count"><span class="availability-label" data-en="Spots remaining">Pases disponibles</span><strong class="availability-number">—</strong></div>
+          <div class="availability-track" aria-hidden="true"><span class="availability-fill"></span></div>
+        </article>
+        <article class="availability-card" data-pass="exclusive" data-state="unknown">
+          <h3>Exclusive Pass</h3>
+          <div class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span class="availability-state">Por confirmar</span></div>
+          <div class="availability-count"><span class="availability-label" data-en="Spots remaining">Pases disponibles</span><strong class="availability-number">—</strong></div>
+          <div class="availability-track" aria-hidden="true"><span class="availability-fill"></span></div>
+        </article>
+      </div>
+      <p class="availability-note" role="status">Disponibilidad temporalmente por confirmar.</p>
+      <div class="availability-actions"><a class="button" href="inscribete.html"><span data-en="Register">Inscríbete</span> <span aria-hidden="true">→</span></a></div>
     </section>
   </div>
 </main>

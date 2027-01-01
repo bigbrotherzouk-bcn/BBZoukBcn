@@ -1,0 +1,15 @@
+/* The first paragraphs flow beside the original photo; the story then uses the full width. */
+.about-story { display: flow-root; }
+.about-story h1 { font-size: clamp(36px, 5vw, 65px); line-height: 1.1; max-width: 22ch; margin-top: 6px; margin-bottom: 24px; }
+.about-story p { max-width: none; line-height: 1.75; margin: 0 0 15px; }
+.about-story .story-lead { color: var(--coral); font-weight: 700; font-size: clamp(19px, 2.8vw, 25px); line-height: 1.45; }
+.about-story h2 { font-size: clamp(27px, 3.5vw, 42px); margin: 34px 0 17px; color: var(--coral); }
+.story-photo { float: right; width: min(41%, 345px); margin: 2px 0 22px clamp(20px, 4vw, 48px); }
+.story-photo img { width: 100%; height: auto; display: block; }
+.about-story .story-signature { font-weight: bold; margin-bottom: 2px; }
+.about-story .story-motto { margin-top: 20px; color: var(--coral); font-weight: bold; }
+@media (max-width: 700px) {
+  .story-photo { float: none; width: min(100%, 420px); margin: 0 auto 23px; }
+  .about-story h1 { max-width: none; }
+  .about-story h2 { margin-top: 30px; }
+}
