@@ -119,26 +119,52 @@ if (form) {
     reviewNotice.textContent=tr(reviewNotice.dataset.es,reviewNotice.dataset.en);
     reviewNotice.hidden=false;
   }
+  // Paint a real loading state even if the cached/remote response is nearly immediate.
+  // The minimum runs concurrently with the request, never adds a delay to a slower response.
+  function holdReviewLoader() {
+    if(!reviewDisplay||!reviewLoader)return Promise.resolve();
+    reviewDisplay.dataset.state='loading';
+    reviewDisplay.setAttribute('aria-busy','true');
+    reviewLoader.hidden=false;
+    if(reviewEmpty)reviewEmpty.hidden=true;
+    return new Promise(resolve=>{
+      let started=false,fallback=null;
+      function begin(){
+        if(started)return;
+        started=true;
+        clearTimeout(fallback);
+        setTimeout(resolve,800);
+      }
+      if(!document.hidden&&typeof requestAnimationFrame==='function') {
+        // Two animation frames allow a paint before starting the minimum display time.
+        fallback=setTimeout(begin,250);
+        requestAnimationFrame(()=>requestAnimationFrame(begin));
+      } else begin();
+    });
+  }
   async function loadReviews() {
+    const minimumVisible=holdReviewLoader();
     if (!reviewEndpoint) {
+      await minimumVisible;
       if(useReviewSamples && !approvedReviews.length) {
         cards=Array.from($('#samples').content.children);
       } else show(approvedReviews);
       finishReviews();translate(lang);return;
     }
-    // Keep the reserved loader visible until the remote response is ready (or fails).
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),20000);
+    let items=[],failed=false;
     try {
       const response=await fetch(reviewEndpoint,{signal:controller.signal});
       if(!response.ok)throw Error('reviews unavailable');
-      const items=await response.json();
+      items=await response.json();
       if(!Array.isArray(items))throw Error('invalid review response');
-      show([...items,...approvedReviews]);finishReviews();
     } catch (e) {
-      show(approvedReviews);finishReviews(true);
-      if(cards.length)reviewError();
+      failed=true;items=[];
     } finally {clearTimeout(timer);}
+    await minimumVisible;
+    show([...items,...approvedReviews]);finishReviews(failed);
+    if(failed&&cards.length)reviewError();
   }
   loadReviews();
   button.disabled = false;

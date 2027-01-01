@@ -12,3 +12,9 @@
 #notice:not([hidden]) { margin-top:10px; color:var(--coral); font-size:14px; }
 @media(max-width:700px){.review-display{height:clamp(265px,70vw,350px);}}
 @media(prefers-reduced-motion:reduce){.review-spinner{animation:none;}}
+
+/* Loader stays on top of the reserved review stage until the state becomes ready. */
+.review-loader { z-index:2; background:#0b3542; font-weight:600; }
+.review-spinner { width:44px; height:44px; border-width:4px; }
+.review-display[data-state=loading] .review-loader:not([hidden]) { display:flex; opacity:1; visibility:visible; }
+.review-display[data-state=loading] #controls { visibility:hidden; pointer-events:none; }
