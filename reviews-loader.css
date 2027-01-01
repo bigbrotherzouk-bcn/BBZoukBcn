@@ -1,0 +1,14 @@
+/* Stable height from first paint to loaded review cards: no jump into the form. */
+.review-display { position:relative; display:flex; flex-direction:column; height:clamp(255px,31vw,325px); min-width:0; margin-top:16px; }
+.review-display #controls { flex:0 0 auto; }
+.review-display #list { flex:1 1 0; min-height:0; margin-top:0; overflow-y:hidden; }
+.review-display #list > div { min-height:0; grid-template-rows:minmax(0,1fr); align-items:stretch; }
+.review-display blockquote { min-height:0; height:100%; overflow-y:auto; overscroll-behavior-y:contain; scrollbar-width:thin; }
+.review-display[data-state=loading] #list,.review-display[data-state=empty] #list { visibility:hidden; pointer-events:none; }
+.review-loader,.review-empty { position:absolute; inset:0; background:rgba(0,27,39,.32); border:1px solid var(--line); border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:var(--sand); padding:22px; text-align:center; }
+.review-loader[hidden],.review-empty[hidden],#notice[hidden] { display:none !important; }
+.review-spinner { width:38px; height:38px; border:3px solid rgba(255,244,234,.22); border-top-color:var(--coral); border-radius:50%; animation:bbz-review-spin .8s linear infinite; }
+@keyframes bbz-review-spin { to { transform:rotate(360deg); } }
+#notice:not([hidden]) { margin-top:10px; color:var(--coral); font-size:14px; }
+@media(max-width:700px){.review-display{height:clamp(265px,70vw,350px);}}
+@media(prefers-reduced-motion:reduce){.review-spinner{animation:none;}}

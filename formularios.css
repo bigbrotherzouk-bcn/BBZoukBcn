@@ -56,3 +56,9 @@ html.bbz-form-document { margin:0; color-scheme:dark; background:#062c38; }
 
 .receipt-link { display:block; margin-top:14px; color:var(--accent); text-align:center; text-decoration:underline; text-underline-offset:3px; }
 .receipt-link[hidden] { display:none !important; }
+
+/* Attendee groups: comfortable spacing and a full-width consent choice. */
+.bbz-form-shell .pass-person-follower { margin-top:clamp(22px,3vw,34px); }
+.bbz-form-shell .choice-grid--full { grid-template-columns:minmax(0,1fr); width:100%; }
+.bbz-form-shell .choice-grid--full .form-pick { width:100%; }
+.bbz-form-shell .choice-grid--full .form-pick > span { flex:1; min-width:0; overflow-wrap:anywhere; }

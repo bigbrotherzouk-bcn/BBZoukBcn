@@ -4,7 +4,8 @@
 <title>Reseñas · Big Brother Zouk Barcelona</title>
 <meta name="theme-color" content="#003946">
 <link rel="stylesheet" href="estilos.css?v=20270101-nav1">
-<script defer src="config.js?v=4"></script><script defer src="web.js?v=20261231"></script><script defer src="nav-menu.js?v=20270101-1"></script>
+<script defer src="config.js?v=4"></script><script defer src="web.js?v=20270101-reviews2"></script><script defer src="nav-menu.js?v=20270101-1"></script>
+<link rel="stylesheet" href="reviews-loader.css?v=20270101-1">
 </head><body class="inner">
 <header><div class="nav-wrap"><a class="brand" href="index.html"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona" width="1772" height="754"></a>
 <nav aria-label="Main navigation"><a href="index.html"><span data-en="Home">Portada</span></a><a href="inscribete.html" class="nav-register"><span data-en="Register">Inscríbete</span></a><a href="eventos.html"><span data-en="Past events">Eventos anteriores</span></a><a href="resenas.html" aria-current="page"><span data-en="Reviews">Reseñas</span></a><a href="about.html"><span data-en="About us">Sobre nosotros</span></a></nav>
@@ -24,6 +25,7 @@
 <main class="page reviews-page"><div class="wide"><div class="surface reviews">
 <small>Big Brother Zouk</small>
 <h1><span data-en="Reviews">Reseñas</span></h1>
+<div class="review-display" id="review-display" data-state="loading" aria-busy="true">
 <div id="controls" hidden>
 <button type="button" aria-controls="list" id="prev">←</button>
 <output id="position"></output>
@@ -31,7 +33,11 @@
 <template id="samples"><blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="I came on my own and by the end of dinner I had people to go dancing with. Saying goodbye on Sunday was so hard.">Vine sola y en la primera cena ya tenía con quién ir a bailar. El domingo nos costó muchísimo despedirnos.</span></p><strong>Alba</strong></blockquote>
 <blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="My favourite moment was leaving the dance floor at dawn and sitting on the sand to watch the sunrise.">Mi momento favorito fue salir de la pista al amanecer y sentarnos en la arena a ver salir el sol.</span></p><strong>Leo</strong></blockquote>
 <blockquote><small><span data-en="Sample">Ejemplo</span></small><p><span data-en="It was my first zouk festival. I loved practising in the afternoon with people I met in the workshops.">Era mi primer festival de zouk. Me encantó poder practicar por la tarde con la gente que conocí en los talleres.</span></p><strong>Mia</strong></blockquote>
-</template><div id="list" tabindex="0" role="region"></div><div id="notice" role="status"></div>
+</template><div id="list" tabindex="0" role="region"></div>
+<div class="review-loader" id="review-loader" role="status"><span class="review-spinner" aria-hidden="true"></span><span data-en="Loading reviews…">Cargando reseñas…</span></div>
+<div class="review-empty" id="review-empty" role="status" hidden><span data-en="No published reviews yet.">Todavía no hay reseñas publicadas.</span></div>
+</div><div id="notice" role="status" hidden></div>
+<noscript><p>Activa JavaScript para consultar las reseñas / Enable JavaScript to view reviews.</p></noscript>
 <form id="review">
 <h3><span data-en="How was your experience?">¿Cómo fue tu experiencia?</span></h3>
 <label><span data-en="Name or nickname">Nombre o alias</span><input name="author" required maxlength="50" autocomplete="nickname"></label>

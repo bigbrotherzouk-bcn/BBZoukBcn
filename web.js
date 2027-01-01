@@ -43,10 +43,14 @@ if (form) {
   const email = $('#email');
   const list = $('#list');
   const controls = $('#controls');
+  const reviewDisplay = $('#review-display');
+  const reviewLoader = $('#review-loader');
+  const reviewEmpty = $('#review-empty');
+  const reviewNotice = $('#notice');
   let cards = [], per = 0;
   const page = () => Math.round(list.scrollLeft / (list.clientWidth || 1));
   function update() {
-    $('#position').textContent = (page()+1)+' / '+list.childElementCount;
+    $('#position').textContent = list.childElementCount ? (page()+1)+' / '+list.childElementCount : '0 / 0';
   }
   function layout(force=false) {
     const n = list.clientWidth >= 768 ? 3 : list.clientWidth >= 510 ? 2 : 1;
@@ -82,7 +86,7 @@ if (form) {
   };
   new ResizeObserver(()=>layout()).observe(list);
   function show(items) {
-    cards = items.slice(0,9).map(item => {
+    cards = items.filter(item=>item&&typeof item.author==='string'&&typeof item.message==='string'&&item.message.trim()).slice(0,9).map(item => {
       const quote = document.createElement('blockquote');
       const name = document.createElement('strong');
       const text = document.createElement('p');
@@ -93,14 +97,50 @@ if (form) {
     });
     layout(true);
   }
-  if(useReviewSamples && !reviewEndpoint && !approvedReviews.length) {
-    cards = Array.from($('#samples').content.children);
+  function finishReviews(failed=false) {
+    if(reviewDisplay) {
+      reviewDisplay.dataset.state=cards.length?'ready':'empty';
+      reviewDisplay.setAttribute('aria-busy','false');
+    }
+    if(reviewLoader)reviewLoader.hidden=true;
+    if(reviewEmpty) {
+      reviewEmpty.hidden=cards.length>0;
+      if(!cards.length&&failed) {
+        const msg=reviewEmpty.querySelector('span');
+        if(msg){msg.dataset.es='Reseñas no disponibles temporalmente.';msg.dataset.en='Reviews temporarily unavailable.';msg.textContent=tr(msg.dataset.es,msg.dataset.en);}
+      }
+    }
     layout(true);
-    translate(lang);
-  } else show(approvedReviews);
-  if(reviewEndpoint) fetch(reviewEndpoint).then(r=>r.json()).then(items=>show([...items,...approvedReviews])).catch(()=>{
-    $('#notice').textContent = tr('No se pudieron cargar las reseñas.','Could not load reviews.');
-  });
+  }
+  function reviewError() {
+    if(!reviewNotice)return;
+    reviewNotice.dataset.es='No se pudieron cargar las reseñas en este momento.';
+    reviewNotice.dataset.en='Could not load reviews right now.';
+    reviewNotice.textContent=tr(reviewNotice.dataset.es,reviewNotice.dataset.en);
+    reviewNotice.hidden=false;
+  }
+  async function loadReviews() {
+    if (!reviewEndpoint) {
+      if(useReviewSamples && !approvedReviews.length) {
+        cards=Array.from($('#samples').content.children);
+      } else show(approvedReviews);
+      finishReviews();translate(lang);return;
+    }
+    // Keep the reserved loader visible until the remote response is ready (or fails).
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    try {
+      const response=await fetch(reviewEndpoint,{signal:controller.signal});
+      if(!response.ok)throw Error('reviews unavailable');
+      const items=await response.json();
+      if(!Array.isArray(items))throw Error('invalid review response');
+      show([...items,...approvedReviews]);finishReviews();
+    } catch (e) {
+      show(approvedReviews);finishReviews(true);
+      if(cards.length)reviewError();
+    } finally {clearTimeout(timer);}
+  }
+  loadReviews();
   button.disabled = false;
   form.onsubmit = async e => {
     e.preventDefault();

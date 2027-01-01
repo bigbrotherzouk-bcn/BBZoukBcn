@@ -7,8 +7,8 @@
 <script defer src="config.js?v=4"></script><script defer src="web.js?v=20261231"></script><script defer src="nav-menu.js?v=20270101-1"></script>
 <link rel="stylesheet" href="availability.css?v=20270101-1">
 <script defer src="availability-config.js?v=20270101-1"></script><script defer src="availability.js?v=20270101-1"></script>
-<link rel="stylesheet" href="home-carousel.css?v=20270101-1">
-<script defer src="home-carousel.js?v=20270101-1"></script>
+<link rel="stylesheet" href="home-carousel.css?v=20270101-2">
+<script defer src="home-carousel.js?v=20270101-2"></script>
 </head><body class="home">
 <header><div class="nav-wrap"><div class="brand"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona" width="1772" height="754"></div>
 <nav aria-label="Main navigation"><a href="index.html" aria-current="page"><span data-en="Home">Portada</span></a><a href="inscribete.html" class="nav-register"><span data-en="Register">Inscríbete</span></a><a href="eventos.html"><span data-en="Past events">Eventos anteriores</span></a><a href="resenas.html"><span data-en="Reviews">Reseñas</span></a><a href="about.html"><span data-en="About us">Sobre nosotros</span></a></nav>
@@ -33,21 +33,22 @@
         <h1 id="upcoming-title">HER Edition</h1>
         <p class="event-date"><span data-en="23–27 September 2027">23–27 de septiembre de 2027</span></p>
         <p>Santa Susanna · Barcelona<br>Camping Bon Repòs</p>
+        <div class="upcoming-actions">
+          <a class="button upcoming-register" href="inscribete.html"><span data-en="Register">Inscríbete</span> <span aria-hidden="true">→</span></a>
+          <a class="availability-jump" href="#bbz-availability"><span data-en="Check available spots below">Consulta las plazas disponibles a continuación</span><span class="availability-arrow" aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="event-carousel" id="bbz-event-carousel" role="region" aria-label="Flyers de HER Edition">
         <div class="flyer-stage" aria-live="off">
           <img class="event-flyer" src="her.webp" width="1080" height="1350" alt="Big Brother Zouk · HER Edition 2027" data-alt-en="Big Brother Zouk · HER Edition 2027">
           <img class="event-flyer" src="her-prices.webp" width="1122" height="1402" alt="HER Edition 2027 · Tabla de precios de los pases" data-alt-en="HER Edition 2027 · Pass price table" hidden>
+          <button type="button" class="flyer-arrow flyer-prev" aria-label="Imagen anterior" hidden><span aria-hidden="true">‹</span></button>
+          <button type="button" class="flyer-arrow flyer-next" aria-label="Imagen siguiente" hidden><span aria-hidden="true">›</span></button>
         </div>
         <div class="flyer-controls" hidden>
-          <button type="button" class="flyer-dot" aria-label="Flyer del evento" aria-current="true" data-slide="0"><span aria-hidden="true"></span></button>
-          <button type="button" class="flyer-dot" aria-label="Flyer de precios" aria-current="false" data-slide="1"><span aria-hidden="true"></span></button>
+          <div class="flyer-progress-track" aria-hidden="true"><span class="flyer-progress-fill"></span></div>
           <button type="button" class="flyer-pause" aria-label="Pausar carrusel"><span aria-hidden="true">Ⅱ</span></button>
         </div>
-      </div>
-      <div class="upcoming-actions">
-        <a class="button upcoming-register" href="inscribete.html"><span data-en="Register">Inscríbete</span> <span aria-hidden="true">→</span></a>
-        <a class="availability-jump" href="#bbz-availability"><span data-en="Check available spots below">Consulta las plazas disponibles a continuación</span><span class="availability-arrow" aria-hidden="true">↓</span></a>
       </div>
     </section>
     <section class="surface availability" id="bbz-availability" aria-labelledby="availability-title" aria-busy="false">
