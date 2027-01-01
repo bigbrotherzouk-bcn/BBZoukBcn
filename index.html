@@ -1,86 +1,21 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portada · Big Brother Zouk Barcelona</title>
-<meta name="theme-color" content="#003946">
-<link rel="stylesheet" href="estilos.css?v=20270101-nav1">
-<script defer src="config.js?v=4"></script><script defer src="web.js?v=20261231"></script><script defer src="nav-menu.js?v=20270101-1"></script>
-<link rel="stylesheet" href="availability.css?v=20270101-1">
-<script defer src="availability-config.js?v=20270101-1"></script><script defer src="availability.js?v=20270101-1"></script>
-<link rel="stylesheet" href="home-carousel.css?v=20270101-3">
-<script defer src="home-carousel.js?v=20270101-2"></script>
-<link rel="stylesheet" href="carousel-arrows.css?v=20270101-1">
-</head><body class="home">
-<header><div class="nav-wrap"><div class="brand"><img class="logo" src="logo.webp" alt="Big Brother Zouk Barcelona" width="1772" height="754"></div>
-<nav aria-label="Main navigation"><a href="index.html" aria-current="page"><span data-en="Home">Portada</span></a><a href="inscribete.html" class="nav-register"><span data-en="Register">Inscríbete</span></a><a href="eventos.html"><span data-en="Past events">Eventos anteriores</span></a><a href="resenas.html"><span data-en="Reviews">Reseñas</span></a><a href="about.html"><span data-en="About us">Sobre nosotros</span></a></nav>
-<div class="languages" role="group" aria-label="Idioma">
-  <button type="button" lang="es" aria-label="Español" title="Español"><img src="flag-es.png" width="36" height="24" alt="" aria-hidden="true"></button>
-  <button type="button" lang="en" aria-label="English" title="English"><img src="flag-en.png" width="36" height="24" alt="" aria-hidden="true"></button>
-</div>
-<button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="bbz-mobile-menu" hidden><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
-</div>
-<dialog id="bbz-mobile-menu" class="mobile-menu" aria-label="Menú de navegación">
-  <div class="drawer-header">
-    <img class="drawer-logo" src="logo.webp" width="1772" height="754" alt="Big Brother Zouk Barcelona">
-    <button class="menu-close" type="button" aria-label="Cerrar menú" autofocus><span class="close-icon" aria-hidden="true"></span></button>
-  </div>
-  <div class="drawer-content"></div>
-</dialog></header>
-<main class="home-main">
-  <div class="wrap home-content">
-    <section class="surface upcoming" aria-labelledby="upcoming-title">
-      <div class="upcoming-copy">
-        <small><span data-en="Next event">Próximo evento</span> · 2027</small>
-        <h1 id="upcoming-title">HER Edition</h1>
-        <p class="event-date"><span data-en="23–27 September 2027">23–27 de septiembre de 2027</span></p>
-        <p>Santa Susanna · Barcelona<br>Camping Bon Repòs</p>
-        <div class="upcoming-actions">
-          <a class="button upcoming-register" href="inscribete.html"><span data-en="Register">Inscríbete</span> <span aria-hidden="true">→</span></a>
-          <a class="availability-jump" href="#bbz-availability"><span data-en="Check available spots below">Consulta las plazas disponibles a continuación</span><span class="availability-arrow" aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <div class="event-carousel" id="bbz-event-carousel" role="region" aria-label="Flyers de HER Edition">
-        <div class="flyer-stage" aria-live="off">
-          <img class="event-flyer" src="her.webp" width="1080" height="1350" alt="Big Brother Zouk · HER Edition 2027" data-alt-en="Big Brother Zouk · HER Edition 2027">
-          <img class="event-flyer" src="her-prices.webp" width="1122" height="1402" alt="HER Edition 2027 · Tabla de precios de los pases" data-alt-en="HER Edition 2027 · Pass price table" hidden>
-          <button type="button" class="flyer-arrow flyer-prev carousel-arrow carousel-arrow--prev" aria-label="Imagen anterior" hidden><span class="carousel-chevron" aria-hidden="true"></span></button>
-          <button type="button" class="flyer-arrow flyer-next carousel-arrow carousel-arrow--next" aria-label="Imagen siguiente" hidden><span class="carousel-chevron" aria-hidden="true"></span></button>
-        </div>
-        <div class="flyer-controls" hidden>
-          <div class="flyer-progress-track" aria-hidden="true"><span class="flyer-progress-fill"></span></div>
-          <button type="button" class="flyer-pause" aria-label="Pausar carrusel"><span aria-hidden="true">Ⅱ</span></button>
-        </div>
-      </div>
-    </section>
-    <section class="surface availability" id="bbz-availability" aria-labelledby="availability-title" aria-busy="false">
-      <h2 id="availability-title" data-en="Pass availability">Disponibilidad de pases</h2>
-      <div class="availability-grid">
-        <article class="availability-card" data-pass="individual" data-state="unknown">
-          <h3>Individual Pass</h3>
-          <div class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span class="availability-state">Por confirmar</span></div>
-          <div class="availability-count"><span class="availability-label" data-en="Spots remaining">Pases disponibles</span><strong class="availability-number">—</strong></div>
-          <div class="availability-track" aria-hidden="true"><span class="availability-fill"></span></div>
-        </article>
-        <article class="availability-card" data-pass="couple" data-state="unknown">
-          <h3>Couple Pass</h3>
-          <div class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span class="availability-state">Por confirmar</span></div>
-          <div class="availability-count"><span class="availability-label" data-en="Spots remaining">Pases disponibles</span><strong class="availability-number">—</strong></div>
-          <div class="availability-track" aria-hidden="true"><span class="availability-fill"></span></div>
-        </article>
-        <article class="availability-card" data-pass="exclusive" data-state="unknown">
-          <h3>Exclusive Pass</h3>
-          <div class="availability-status"><span class="availability-dot" aria-hidden="true"></span><span class="availability-state">Por confirmar</span></div>
-          <div class="availability-count"><span class="availability-label" data-en="Spots remaining">Pases disponibles</span><strong class="availability-number">—</strong></div>
-          <div class="availability-track" aria-hidden="true"><span class="availability-fill"></span></div>
-        </article>
-      </div>
-      <p class="availability-note" role="status">Disponibilidad temporalmente por confirmar.</p>
-    </section>
-  </div>
-</main>
-<footer class="wrap"><div><span>© Big Brother Zouk Barcelona</span><small style="display:block;margin-top:.35rem"><span data-en="Web analytics: Cloudflare.">Estadísticas web: Cloudflare.</span> <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" data-en="Cloudflare privacy">Privacidad de Cloudflare</a></small></div>
-<div class="social"><h2><span data-en="Follow us">Síguenos</span></h2><a href="https://www.instagram.com/bigbrotherzouk/" aria-label="Instagram @bigbrotherzouk" target="_blank" rel="noopener">
-<svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg></a>
-<a target="_blank" rel="noopener" href="https://www.youtube.com/@bigbrotherzouk" aria-label="YouTube @bigbrotherzouk"><svg width="34" height="28" viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 1C3 1 2 2 1 5Q0 12 1 19C2 22 3 23 16 23S30 22 31 19Q32 12 31 5C30 2 29 1 16 1ZM13 7V17L22 12Z"/></svg></a><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=100086548924014" aria-label="Facebook BigBrother Zouk"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12A12 12 0 1 0 10.1 23.85v-8.38H7.05V12h3.05V9.36c0-3.01 1.8-4.68 4.54-4.68 1.32 0 2.7.24 2.7.24v2.96h-1.52c-1.5 0-1.97.93-1.97 1.88V12h3.34l-.53 3.47h-2.81v8.38A12 12 0 0 0 24 12Z"/></svg></a></div></footer>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "18d4b424d0de412d9bb78b4001b15536"}'></script><!-- End Cloudflare Web Analytics -->
-</body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Brother Bcn</title>
+<link rel="canonical" href="https://bigbrotherzouk-bcn.github.io/BBZoukBcn/home.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Big Brother Bcn">
+<meta property="og:site_name" content="Big Brother Bcn">
+<meta property="og:url" content="https://bigbrotherzouk-bcn.github.io/BBZoukBcn/home.html">
+<meta name="twitter:title" content="Big Brother Bcn">
+<meta http-equiv="refresh" content="0; url=home.html">
+<script>
+  window.location.replace('home.html' + window.location.search + window.location.hash);
+</script>
+</head>
+<body>
+<p><a href="home.html">Big Brother Bcn · Home</a></p>
+</body>
+</html>
