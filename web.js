@@ -86,7 +86,7 @@ if (form) {
   };
   new ResizeObserver(()=>layout()).observe(list);
   function show(items) {
-    cards = items.filter(item=>item&&typeof item.author==='string'&&typeof item.message==='string'&&item.message.trim()).slice(0,9).map(item => {
+    cards = items.filter(item=>item&&typeof item.author==='string'&&typeof item.message==='string'&&item.message.trim()).map(item => {
       const quote = document.createElement('blockquote');
       const name = document.createElement('strong');
       const text = document.createElement('p');
